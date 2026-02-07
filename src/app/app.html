@@ -1,0 +1,68 @@
+<div class="container">
+  <h1>Plataforma de Monitoreo de Criptoactivos en Tiempo Real</h1>
+  <p>Aplicación que procesa un feed de precios (simulado) y realiza cálculos estadísticos complejos en el cliente sin
+    bloquear el hilo principal. <br>
+    Incluye como Requerimientos Funcionales: <br>
+    • Listado de Activos: Mostrar al menos 5 criptomonedas con actualización de precio cada 200ms. <br>
+    • Sistema de Alertas Dinámicas: El usuario puede definir un umbral de precio. Si se supera, la tarjeta del activo
+    debe cambiar de estilo visual</p>
+  <h3>@ Desarrollado por Diana Sierra / CI 11048546 / Uneti</h3>
+
+  <!--
+    Sistema de Alerta Dinámica:
+    Aquí conectamos el input con nuestro Signal 'threshold'.
+    Al usar (ngModelChange), la app reacciona al instante sin necesidad de utilizar botones de "Guardar".
+  -->
+  <div class="alert-setup">
+    <label>Alertar si el precio supera los: </label>
+    <input type="number" [ngModel]="threshold()" (ngModelChange)="threshold.set($event)" />
+    <span>USD</span>
+  </div>
+
+  <!--
+    Grid de Activos:
+    Usamos la  sintaxis @for. Es mucho más eficiente que el antiguo *ngFor
+    porque el 'track' permite a Angular redibujar solo la tarjeta que cambió y no toda la lista.
+  -->
+  <div class="grid">
+    @for (item of cryptoData(); track item.symbol) {
+
+    <!--
+        Clase Dinámica:
+        Si el precio actual del Signal supera el umbral, inyectamos la clase 'alert-active'.
+        Esto dispara el cambio visual (rojo/brillo) definido en el CSS.
+      -->
+    <div class="card" [class.alert-active]="item.price > threshold()">
+
+      <span class="symbol">{{ item.symbol }}</span>
+
+      <!--
+          Directiva de Resaltado:
+          'appHighlight' detecta cambios en el precio para hacer el parpadeo visual.
+          Usamos el pipe 'currency' para formatear el dinero con 4 decimales.
+        -->
+      <span [appHighlight]="item.price" class="price">
+        {{ item.price | currency:'USD':'symbol':'1.2-4' }}
+      </span>
+
+      <!--
+          Mensaje de Alerta:
+          Solo se renderiza en el DOM si se cumple la condición del umbral.
+        -->
+      @if (item.price > threshold()) {
+      <small class="alert-text">⚠️ UMBRAL SUPERADO</small>
+      }
+
+      <!--
+          Sección de Estadísticas:
+          Aquí mostramos la volatilidad procesada. Si el valor aún no llega del
+          Web Worker, mostramos un 0.01% por defecto para no romper la vista.
+        -->
+      <div class="stats">
+        <!-- <small>Volatilidad: {{ (item.volatility || 0.01) | number:'1.2-2' }}%</small> -->
+        <small>Vlt: {{ getVolatility(item.symbol) }}%</small>
+      </div>
+    </div>
+    }
+  </div>
+</div>

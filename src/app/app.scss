@@ -1,0 +1,95 @@
+.container {
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f172a;
+    color: white;
+    min-height: 90vh;
+}
+
+.container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #38bdf8;
+}
+
+.container h3 {
+    text-align: center;
+    margin-top: 20px;
+    color: #d1d8e0;
+    font-weight: normal;
+}
+
+.container p {
+    text-align: center;
+    margin-bottom: 38px;
+    color: #94a3b8;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 40px;
+    justify-content: center;
+    align-content: center;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #334155;
+    transition: background-color 0.1s ease;
+}
+
+.symbol {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #94a3b8;
+}
+
+.price {
+    font-size: 1.5rem;
+    margin: 10px 0;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.alert-setup {
+    text-align: center;
+    margin-bottom: 25px;
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #38bdf8;
+
+    input {
+        background: #0f172a;
+        color: #38bdf8;
+        border: 1px solid #334155;
+        padding: 5px;
+        border-radius: 4px;
+        width: 100px;
+        margin: 0 10px;
+        font-weight: bold;
+    }
+}
+
+.card.alert-active {
+    border-color: #ef4444;
+    background: #450a0a;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+    transform: scale(1.02);
+    transition: all 0.3s ease;
+}
+
+.alert-text {
+    color: #f87171;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
